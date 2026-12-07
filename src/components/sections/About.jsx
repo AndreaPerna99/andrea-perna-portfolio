@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { RevealOnScroll } from "../RevealOnScroll";
 
 const education = [
@@ -188,12 +189,16 @@ export const About = () => {
                             <span className="text-gray-300 font-semibold">
                               {coSupervisors.length > 1 ? "Co-supervisors:" : "Co-supervisor:"}
                             </span>{" "}
-                            {/* Each name stays on one line; the list wraps between names */}
+                            {/* Each name stays on one line; the space after each comma sits
+                                outside the no-wrap span, so the list can wrap between names */}
                             {coSupervisors.map((name, i) => (
-                              <span key={name} className="whitespace-nowrap">
-                                {name}
-                                {i < coSupervisors.length - 1 && ","}{" "}
-                              </span>
+                              <Fragment key={name}>
+                                <span className="whitespace-nowrap">
+                                  {name}
+                                  {i < coSupervisors.length - 1 && ","}
+                                </span>
+                                {i < coSupervisors.length - 1 && " "}
+                              </Fragment>
                             ))}
                           </p>
                         )}
