@@ -1,4 +1,4 @@
-// Section anchors shared by the navbar, the mobile menu and the hero buttons
+// The site's sections, in page order. Used by the desktop and the mobile menu.
 export const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },

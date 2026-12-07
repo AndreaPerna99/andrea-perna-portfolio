@@ -30,6 +30,8 @@ The site is hosted on **Netlify** (project `gradiek`) and deploys automatically 
 ```
 public/
 ├── _redirects              # Netlify redirect rules
+├── Andrea_Perna_CV.pdf     # the "Download CV" file
+├── og-image.jpg            # link preview image (1200×630)
 └── favicon.svg
 src/
 ├── assets/                 # gallery photos
@@ -39,10 +41,26 @@ src/
 │   ├── MobileMenu.jsx
 │   ├── LoadingScreen.jsx
 │   ├── RevealOnScroll.jsx
+│   ├── Footer.jsx
 │   └── sections/           # Home, About, Skills, Projects, Gallery, Contact
+├── constants.js            # CV link
 ├── App.jsx
 ├── index.css               # Tailwind import, global styles, animations
 └── main.jsx
 ```
 
-Content (education, experience, skills, projects, contacts) lives directly in the matching file under `src/components/sections/`.
+## Where to edit the content
+
+| What | File |
+|---|---|
+| Intro text and buttons | `src/components/sections/Home.jsx` |
+| Education, languages, experience, certifications | `src/components/sections/About.jsx` |
+| Skills | `src/components/sections/Skills.jsx` |
+| Projects | `src/components/sections/Projects.jsx` |
+| Gallery photos and captions | `src/components/sections/Gallery.jsx` (photos in `src/assets/`) |
+| Contact details | `src/components/sections/Contact.jsx` |
+| Menu links | `src/components/navLinks.js` |
+| CV (Download CV button) | replace `public/Andrea_Perna_CV.pdf`, keeping the same name |
+| Page title and link preview | `index.html`, preview image `public/og-image.jpg` |
+
+Most content is a plain list at the top of each file, so editing the text there is enough.

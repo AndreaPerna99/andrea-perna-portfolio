@@ -14,9 +14,9 @@ export const LoadingScreen = ({ onComplete }) => {
 
       if (index > fullText.length) {
         clearInterval(interval);
-        timeout = setTimeout(onComplete, 1000);
+        timeout = setTimeout(onComplete, 700);
       }
-    }, 100);
+    }, 80);
 
     return () => {
       clearInterval(interval);

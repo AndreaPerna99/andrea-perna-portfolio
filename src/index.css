@@ -1,5 +1,19 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+/* Large screens: scale the whole site up a little. Every size is in rem,
+   so text, spacing, cards and photos all grow together. A percentage keeps
+   the visitor's own browser font size and zoom working on top of it. */
+@media (min-width: 1536px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
 html,
 body {
   margin: 0;

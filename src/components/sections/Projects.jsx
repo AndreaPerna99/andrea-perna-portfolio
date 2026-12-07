@@ -110,58 +110,55 @@ export const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="min-h-screen py-20 bg-black text-white">
+    <section id="projects" className="py-20">
       <div className="max-w-5xl mx-auto px-4 break-words">
-        <h2 className="text-3xl font-bold mb-8 text-center bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-          💻 Projects
+        <h2 className="text-3xl font-bold mb-12 text-center bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
+          Projects
         </h2>
-  
+
+        {/* The two cards in a row share its height; each row fits its own text */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, idx) => (
-            <RevealOnScroll key={idx}>
-              <div className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
+          {projects.map((project) => (
+            <RevealOnScroll key={project.title}>
+              <div className="h-full flex flex-col p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition">
                 <h3 className="text-xl font-bold mb-2">{project.title}</h3>
-                <p className="text-gray-400 mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.1)] transition"
+                <p className="text-gray-400 mb-6">{project.description}</p>
+
+                {/* Technologies and link under a divider, at the bottom so they line up across a row */}
+                <div className="mt-auto pt-4 border-t border-white/10">
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono uppercase tracking-wider text-gray-500">
+                    {project.tech.map((tech) => (
+                      <li key={tech} className="flex items-center gap-2 whitespace-nowrap">
+                        <span className="w-1 h-1 rounded-full bg-blue-500/70" />
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 mt-4 text-sm text-blue-400 hover:text-blue-300 transition-colors"
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="w-4 h-4"
+                      >
+                        <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                      View on GitHub
+                    </a>
+                  )}
                 </div>
-  
-                {project.github && (
-                  <a
-                    href={project.github}
-                    className="inline-flex items-center gap-2 mt-2 bg-blue-500/10 text-blue-400 py-1 px-3 rounded-full text-sm hover:bg-blue-500/20 hover:text-blue-300 hover:shadow transition"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="1.5"
-                      stroke="currentColor"
-                      className="w-4 h-4"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="m6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z"
-                      />
-                    </svg>
-                    GitHub Page
-                  </a>
-                )}
               </div>
             </RevealOnScroll>
           ))}
         </div>
       </div>
     </section>
-  );  
+  );
 };

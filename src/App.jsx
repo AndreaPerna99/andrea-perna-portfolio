@@ -9,6 +9,7 @@ import { Skills } from "./components/sections/Skills";
 import { Projects } from "./components/sections/Projects";
 import { Gallery } from "./components/sections/Gallery";
 import { Contact } from "./components/sections/Contact";
+import { Footer } from "./components/Footer";
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -31,6 +32,7 @@ function App() {
         <Projects />
         <Gallery />
         <Contact />
+        <Footer />
       </div>
     </>
   );
