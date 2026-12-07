@@ -8,7 +8,8 @@ const education = [
     date: "Nov 2025 – Present",
     thesis:
       "Coordination of Heterogeneous Multi-Robot Systems for Multi-Objective Missions",
-    supervisors: ["Dr. Paolo Robuffo Giordano", "Dr. Esteban Restrepo"],
+    supervisor: "Dr. Paolo Robuffo Giordano",
+    coSupervisors: ["Dr. Esteban Restrepo"],
   },
   {
     degree: "Master's Degree (International)",
@@ -18,7 +19,12 @@ const education = [
     note: "Final grade: 110/110 with honours",
     thesis:
       "Development of a Log Analyzer Framework for Real-Time and Post-Flight Anomaly Detection in PX4-Based UAVs",
-    supervisors: ["Prof. Giuseppe Notarstefano", "Dr. Fabrizio Schiano"],
+    supervisor: "Prof. Giuseppe Notarstefano",
+    coSupervisors: [
+      "Dr. Fabrizio Schiano",
+      "Dr. Michele Marolla",
+      "Dr. Alice Rosetti",
+    ],
   },
   {
     degree: "Bachelor's Degree",
@@ -28,14 +34,17 @@ const education = [
     note: "Final grade: 100/110",
     thesis:
       "Development of remote control software for a digital microwave oscilloscope",
-    supervisors: ["Prof. Valeria Vadalà", "Dr. Ing. Gianni Bosi"],
+    supervisor: "Prof. Valeria Vadalà",
+    coSupervisors: ["Dr. Ing. Gianni Bosi"],
   },
   {
     degree: "Technical High School Diploma",
     field: "Electronics and Telecommunications",
     school: "ITIS Giordano Bruno, Bologna, Italy",
     date: "Jul 2018",
+    note: "Final grade: 84/100",
     thesis: "Development of an Arduino-Based Brushless Motor RC Car",
+    supervisor: "Prof. Piero Pasotti",
   },
 ];
 
@@ -121,7 +130,13 @@ const experiences = [
   },
 ];
 
+// Awards first, then certifications
 const certifications = [
+  {
+    name: "3rd Place – Multi-Robot Challenge",
+    issuer: "IEEE RAS Summer School, Prague",
+    date: "Aug 2026",
+  },
   { name: "IELTS Level B2", issuer: "IELTS Official", date: "May 2022" },
   { name: "Black Belt in Shotokan Karate", issuer: "FIKTA Lombardia", date: "May 2021" },
 ];
@@ -144,7 +159,7 @@ export const About = () => {
           <h3 className="text-xl font-bold mb-6">🎓 Education</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {education.map(
-              ({ degree, field, school, date, note, thesis, supervisors }) => (
+              ({ degree, field, school, date, note, thesis, supervisor, coSupervisors }) => (
                 <div key={degree} className={`h-full flex flex-col ${cardClass}`}>
                   <span className={`self-start mb-3 ${pillClass}`}>{date}</span>
                   {/* Line 1: the qualification, line 2: the subject */}
@@ -153,7 +168,7 @@ export const About = () => {
                   <p className="text-sm text-gray-400 mt-2">{school}</p>
                   {note && <p className="text-sm text-blue-300 mt-1">{note}</p>}
                   {/* Thesis and supervisors under a divider, at the bottom so they line up across a row */}
-                  {(thesis || supervisors) && (
+                  {thesis && (
                     <div className="mt-auto pt-4">
                       <div className="pt-4 border-t border-white/10 text-sm text-gray-400 space-y-1">
                         {thesis && (
@@ -162,10 +177,24 @@ export const About = () => {
                             {thesis}
                           </p>
                         )}
-                        {supervisors && (
+                        {supervisor && (
                           <p>
-                            <span className="text-gray-300 font-semibold">Supervisors:</span>{" "}
-                            {supervisors.join(", ")}
+                            <span className="text-gray-300 font-semibold">Supervisor:</span>{" "}
+                            {supervisor}
+                          </p>
+                        )}
+                        {coSupervisors && (
+                          <p>
+                            <span className="text-gray-300 font-semibold">
+                              {coSupervisors.length > 1 ? "Co-supervisors:" : "Co-supervisor:"}
+                            </span>{" "}
+                            {/* Each name stays on one line; the list wraps between names */}
+                            {coSupervisors.map((name, i) => (
+                              <span key={name} className="whitespace-nowrap">
+                                {name}
+                                {i < coSupervisors.length - 1 && ","}{" "}
+                              </span>
+                            ))}
                           </p>
                         )}
                       </div>
@@ -228,10 +257,10 @@ export const About = () => {
           })}
         </ol>
 
-        {/* Certifications: short cards, same style as Languages */}
+        {/* Awards & certifications: short cards, same style as Languages */}
         <RevealOnScroll>
-          <h3 className="text-xl font-bold mt-16 mb-6">📜 Certifications</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <h3 className="text-xl font-bold mt-16 mb-6">📜 Awards &amp; Certifications</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {certifications.map(({ name, issuer, date }) => (
               <div key={name} className={cardClass}>
                 <h4 className="font-bold text-gray-100">{name}</h4>
