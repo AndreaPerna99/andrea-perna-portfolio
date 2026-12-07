@@ -22,8 +22,8 @@ const education = [
     supervisor: "Prof. Giuseppe Notarstefano",
     coSupervisors: [
       "Dr. Fabrizio Schiano",
-      "Dr. Michele Marolla",
-      "Dr. Alice Rosetti",
+      "Michele Marolla",
+      "Alice Rosetti",
     ],
   },
   {
