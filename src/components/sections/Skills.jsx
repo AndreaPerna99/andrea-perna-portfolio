@@ -1,4 +1,7 @@
 import { RevealOnScroll } from "../RevealOnScroll";
+import { Section } from "../Section";
+import { SectionTitle } from "../SectionTitle";
+import { card } from "../../theme";
 
 const skillGroups = [
   {
@@ -23,40 +26,31 @@ const skillGroups = [
   },
 ];
 
-export const Skills = () => {
-  return (
-    <section id="skills" className="py-20">
-      <RevealOnScroll>
-        <div className="max-w-5xl mx-auto px-4">
-          <h2 className="text-3xl font-bold mb-12 text-center bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            Skills
-          </h2>
+export const Skills = () => (
+  <Section id="skills">
+    <RevealOnScroll>
+      <SectionTitle>Skills</SectionTitle>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {skillGroups.map(({ icon, title, skills }) => (
-              <div
-                key={title}
-                className="p-6 rounded-xl border border-white/10 hover:-translate-y-1 hover:border-blue-500/30 transition"
-              >
-                <h3 className="text-lg font-bold mb-5 text-center">
-                  <span className="mr-2">{icon}</span>
-                  {title}
-                </h3>
-                <div className="flex flex-wrap justify-center gap-2">
-                  {skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="py-1.5 px-3 rounded-lg bg-white/5 border border-white/10 text-gray-100 text-sm hover:border-blue-500/40 hover:text-blue-300 transition"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {skillGroups.map(({ icon, title, skills }) => (
+          <div key={title} className={card}>
+            <h3 className="text-lg font-bold mb-5 text-center">
+              <span className="mr-2">{icon}</span>
+              {title}
+            </h3>
+            <div className="flex flex-wrap justify-center gap-2">
+              {skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="py-1.5 px-3 rounded-lg bg-white/5 border border-white/10 text-gray-100 text-sm hover:border-blue-500/40 hover:text-blue-300 transition"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
           </div>
-        </div>
-      </RevealOnScroll>
-    </section>
-  );
-};
+        ))}
+      </div>
+    </RevealOnScroll>
+  </Section>
+);

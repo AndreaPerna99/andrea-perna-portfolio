@@ -1,4 +1,6 @@
 import { RevealOnScroll } from "../RevealOnScroll";
+import { Section } from "../Section";
+import { SectionTitle } from "../SectionTitle";
 
 const contacts = [
   {
@@ -36,46 +38,40 @@ const contacts = [
 
 const cardClass = "block p-5 rounded-xl border border-white/10";
 
-export const Contact = () => {
-  return (
-    <section id="contact" className="py-20">
-      <RevealOnScroll>
-        <div className="max-w-5xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-12 text-center bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">
-            Contact
-          </h2>
+// Label on top, value below; links are blue, plain text (Location) is white
+const ContactContent = ({ label, value, isLink }) => (
+  <>
+    <span className="block text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">
+      {label}
+    </span>
+    <span className={`break-all ${isLink ? "text-blue-400" : "text-gray-100"}`}>{value}</span>
+  </>
+);
 
-          {/* Each contact is a card; the whole card is clickable (Location is plain text) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-            {contacts.map(({ label, value, href, external }) => {
-              const content = (
-                <>
-                  <span className="block text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">
-                    {label}
-                  </span>
-                  <span className={`break-all ${href ? "text-blue-400" : "text-gray-100"}`}>
-                    {value}
-                  </span>
-                </>
-              );
-              return href ? (
-                <a
-                  key={label}
-                  href={href}
-                  {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                  className={`${cardClass} hover:-translate-y-1 hover:border-blue-500/30 transition`}
-                >
-                  {content}
-                </a>
-              ) : (
-                <div key={label} className={cardClass}>
-                  {content}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </RevealOnScroll>
-    </section>
-  );
-};
+export const Contact = () => (
+  <Section id="contact" className="text-center">
+    <RevealOnScroll>
+      <SectionTitle>Contact</SectionTitle>
+
+      {/* Each contact is a card; the whole card is clickable (Location is plain text) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
+        {contacts.map(({ label, value, href, external }) =>
+          href ? (
+            <a
+              key={label}
+              href={href}
+              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+              className={`${cardClass} hover:-translate-y-1 hover:border-blue-500/30 transition`}
+            >
+              <ContactContent label={label} value={value} isLink />
+            </a>
+          ) : (
+            <div key={label} className={cardClass}>
+              <ContactContent label={label} value={value} />
+            </div>
+          )
+        )}
+      </div>
+    </RevealOnScroll>
+  </Section>
+);

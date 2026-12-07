@@ -26,12 +26,14 @@ function App() {
       >
         <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
         <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-        <Home />
-        <About />
-        <Skills />
-        <Projects />
-        <Gallery />
-        <Contact />
+        <main>
+          <Home />
+          <About />
+          <Skills />
+          <Projects />
+          <Gallery />
+          <Contact />
+        </main>
         <Footer />
       </div>
     </>

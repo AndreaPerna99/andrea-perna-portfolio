@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 
-export const RevealOnScroll = ({ children, className = "" }) => {
+// Fades its content in the first time it scrolls into view (see .reveal in index.css)
+export const RevealOnScroll = ({ children }) => {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -20,7 +21,7 @@ export const RevealOnScroll = ({ children, className = "" }) => {
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`}>
+    <div ref={ref} className="reveal">
       {children}
     </div>
   );

@@ -1,11 +1,31 @@
 import { useEffect } from "react";
 import { navLinks } from "./navLinks";
 
+// Width from which the full menu bar replaces the ☰ button (Tailwind's `lg`)
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
   // Stop the page from scrolling behind the open mobile menu
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
+
+  // Close the mobile menu with Escape, and when the window grows wide enough for
+  // the full menu bar (the ☰ button is hidden there, so it could not be closed)
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = () => setMenuOpen(false);
+    const onKeyDown = (event) => event.key === "Escape" && close();
+    const desktop = window.matchMedia(DESKTOP_QUERY);
+    const onWidthChange = (event) => event.matches && close();
+
+    window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", onWidthChange);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onWidthChange);
+    };
+  }, [menuOpen, setMenuOpen]);
 
   return (
     <nav className="fixed top-0 w-full z-40 bg-[rgba(10,10,10,0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
@@ -21,10 +41,11 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
 
           <button
             type="button"
-            className="text-2xl leading-none text-white cursor-pointer z-40 lg:hidden"
+            className="text-2xl leading-none text-white cursor-pointer lg:hidden"
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Open menu"
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             &#9776;
           </button>

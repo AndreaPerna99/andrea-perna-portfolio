@@ -5,14 +5,15 @@ const fullText = "<Keep The Gradient/>";
 export const LoadingScreen = ({ onComplete }) => {
   const [text, setText] = useState("");
 
+  // Type one character every 80 ms, then hold the full text for 700 ms
   useEffect(() => {
-    let index = 0;
+    let length = 0;
     let timeout;
     const interval = setInterval(() => {
-      setText(fullText.substring(0, index));
-      index++;
+      length++;
+      setText(fullText.slice(0, length));
 
-      if (index > fullText.length) {
+      if (length === fullText.length) {
         clearInterval(interval);
         timeout = setTimeout(onComplete, 700);
       }
@@ -31,7 +32,7 @@ export const LoadingScreen = ({ onComplete }) => {
       </div>
 
       <div className="w-[70%] max-w-[300px] h-[2px] bg-gray-800 rounded relative overflow-hidden">
-        <div className="w-[40%] h-full bg-blue-500 shadow-[0_0_15px_#3b82f6] animate-loading-bar"></div>
+        <div className="w-[40%] h-full bg-blue-500 shadow-[0_0_15px_#3b82f6] animate-loading-bar" />
       </div>
     </div>
   );

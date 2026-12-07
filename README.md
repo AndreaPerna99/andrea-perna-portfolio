@@ -37,13 +37,17 @@ src/
 ├── assets/                 # gallery photos
 ├── components/
 │   ├── navLinks.js         # section anchors shared by the menus
-│   ├── Navbar.jsx
+│   ├── Navbar.jsx          # top bar; locks scrolling and closes the mobile menu when needed
 │   ├── MobileMenu.jsx
 │   ├── LoadingScreen.jsx
-│   ├── RevealOnScroll.jsx
+│   ├── RevealOnScroll.jsx  # fade-in as content scrolls into view
+│   ├── Section.jsx         # standard section spacing and width
+│   ├── SectionTitle.jsx    # gradient section title
+│   ├── GitHubIcon.jsx
 │   ├── Footer.jsx
 │   └── sections/           # Home, About, Skills, Projects, Gallery, Contact
 ├── constants.js            # CV link
+├── theme.js                # shared Tailwind classes: card, date label, gradient text
 ├── App.jsx
 ├── index.css               # Tailwind import, global styles, animations
 └── main.jsx
