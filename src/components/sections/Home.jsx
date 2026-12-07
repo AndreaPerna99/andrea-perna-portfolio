@@ -22,7 +22,7 @@ export const Home = () => {
             and a passion for building intelligent systems. I love turning complex
             ideas into real, working solutions. I&apos;m a Ph.D. researcher in the <em>Rainbow</em>{" "}
             team at IRISA/CNRS in Rennes, France, working on the coordination and
-            control of multi-robot systems.
+            control of heterogeneous multi-robot systems.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
