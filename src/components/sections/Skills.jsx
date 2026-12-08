@@ -1,3 +1,6 @@
+// Hidden from the site (the skills are listed in the CV); kept here so it can come back.
+// To show it again: render <Skills /> after <About /> in App.jsx, and add
+// { href: "#skills", label: "Skills" } after About in components/navLinks.js.
 import { RevealOnScroll } from "../RevealOnScroll";
 import { Section } from "../Section";
 import { SectionTitle } from "../SectionTitle";

@@ -45,7 +45,7 @@ src/
 │   ├── SectionTitle.jsx    # gradient section title
 │   ├── GitHubIcon.jsx
 │   ├── Footer.jsx
-│   └── sections/           # Home, About, Skills, Projects, Gallery, Contact
+│   └── sections/           # Home, About, Projects, Gallery, Contact (+ Skills, hidden)
 ├── constants.js            # CV link
 ├── theme.js                # shared Tailwind classes: card, date label, gradient text
 ├── App.jsx
@@ -59,7 +59,7 @@ src/
 |---|---|
 | Intro text and buttons | `src/components/sections/Home.jsx` |
 | Education, languages, experience, certifications | `src/components/sections/About.jsx` |
-| Skills | `src/components/sections/Skills.jsx` |
+| Skills (hidden; how to show it again is at the top of the file) | `src/components/sections/Skills.jsx` |
 | Projects | `src/components/sections/Projects.jsx` |
 | Gallery photos and captions | `src/components/sections/Gallery.jsx` (photos in `src/assets/`) |
 | Contact details | `src/components/sections/Contact.jsx` |
