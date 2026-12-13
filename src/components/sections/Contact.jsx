@@ -14,11 +14,6 @@ const contacts = [
     href: "mailto:andrea.perna@irisa.fr",
   },
   {
-    label: "Mobile Phone",
-    value: "+39 3801093879",
-    href: "tel:+393801093879",
-  },
-  {
     label: "LinkedIn",
     value: "linkedin.com/in/andrea-perna",
     href: "https://www.linkedin.com/in/andrea-perna-4aa6191b1/",
