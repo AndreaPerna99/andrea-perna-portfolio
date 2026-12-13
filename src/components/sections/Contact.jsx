@@ -25,47 +25,31 @@ const contacts = [
     href: "https://github.com/AndreaPerna99",
     external: true,
   },
-  {
-    label: "Location",
-    value: "Rennes, France",
-  },
 ];
 
 const cardClass = "block p-5 rounded-xl border border-white/10";
-
-// Label on top, value below; links are blue, plain text (Location) is white
-const ContactContent = ({ label, value, isLink }) => (
-  <>
-    <span className="block text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">
-      {label}
-    </span>
-    <span className={`break-all ${isLink ? "text-blue-400" : "text-gray-100"}`}>{value}</span>
-  </>
-);
 
 export const Contact = () => (
   <Section id="contact" className="text-center">
     <RevealOnScroll>
       <SectionTitle>Contact</SectionTitle>
+      <p className="-mt-8 mb-10 text-gray-400">Based in Rennes, France</p>
 
-      {/* Each contact is a card; the whole card is clickable (Location is plain text) */}
+      {/* Each contact is a card, and the whole card is clickable */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-        {contacts.map(({ label, value, href, external }) =>
-          href ? (
-            <a
-              key={label}
-              href={href}
-              {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-              className={`${cardClass} hover:-translate-y-1 hover:border-blue-500/30 transition`}
-            >
-              <ContactContent label={label} value={value} isLink />
-            </a>
-          ) : (
-            <div key={label} className={cardClass}>
-              <ContactContent label={label} value={value} />
-            </div>
-          )
-        )}
+        {contacts.map(({ label, value, href, external }) => (
+          <a
+            key={label}
+            href={href}
+            {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+            className={`${cardClass} hover:-translate-y-1 hover:border-blue-500/30 transition`}
+          >
+            <span className="block text-xs font-mono uppercase tracking-widest text-gray-500 mb-1">
+              {label}
+            </span>
+            <span className="break-all text-blue-400">{value}</span>
+          </a>
+        ))}
       </div>
     </RevealOnScroll>
   </Section>
